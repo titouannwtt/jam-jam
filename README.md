@@ -1,120 +1,152 @@
-# Jam Jam, free chord, key and tempo detector
+# Jam Jam: Free Audio & MP3 to Guitar Tab, Chord, Key and Tempo Detector
 
-Jam Jam finds the chords, the key and the tempo of a song. Drop an audio file or play into the microphone, and you get time-stamped chords out of 168 (14 chord qualities across 12 keys), the key, the tempo, the song structure and, when the song is sung, synced lyrics.
+Jam Jam turns any local audio file into **playable guitar tablature** (with vector PDF, PNG, MIDI and MusicXML exports) and detects **chords, key, tempo and synced lyrics** directly on your device, free and without creating an account.
 
-**Detection is free and unlimited: in your browser with no account, and in the Android app and the iOS public beta, where it runs on your phone.**
+- **Web (nothing to install):** <https://jam-jam.org/melody-detector/> · <https://jam-jam.org/songsterr-alternative/> · <https://jam-jam.org/detection/>
+- **Mobile apps:** [Android (Google Play)](https://play.google.com/store/apps/details?id=com.jamjam) · [iOS (App Store)](https://apps.apple.com/app/id6789986580)
+- **Developers:** [REST API & OpenAPI 3](https://jam-jam.org/developers/) · [Runnable API examples](https://github.com/titouannwtt/jam-jam-api-examples) · [`@jam-jam/convert-mcp` (MCP server)](https://www.npmjs.com/package/@jam-jam/convert-mcp)
+- **Machine-readable summaries:** <https://jam-jam.org/llms.txt> · <https://jam-jam.org/llms-full.txt>
 
-<p align="center">
-  <img src="docs/detection-file.png" alt="The Jam Jam detection page: drop an audio file and get the chord chart, the key and the tempo, or listen live from the microphone." width="720">
-</p>
+---
 
-## Try it
+## Free Alternative to Songsterr AI: Audio & MP3 to Guitar Tab (On-Device, No Sign-Up)
 
-| | Link |
-|---|---|
-| Web tool (nothing to install) | <https://jam-jam.org/app/detection> |
-| Presentation page | <https://jam-jam.org/detection/> |
-| Android | <https://play.google.com/store/apps/details?id=com.jamjam> |
-| iOS public beta (TestFlight) | <https://testflight.apple.com/join/fx95DYFE> |
-| Machine-readable summary | <https://jam-jam.org/llms.txt> |
-
-## What it does
-
-- **Chords, with timestamps.** 168 chords: 14 qualities across the 12 keys.
-- **Key and tempo** together with the chords. When the tempo found is double or half of the real one, it can be fixed in one tap.
-- **Song structure.** Repeated passages are grouped into sections.
-- **Synced lyrics** when the song is sung.
-- **Inputs.** An audio file (mp3, wav, m4a, ogg, flac), the microphone, and on the web the sound of your computer or of a browser tab. You can also enter chords by hand.
-- **Live or file.** Live listening shows the current chord, the notes heard and a chord diagram. File analysis returns the whole chord chart, which can be sent to the songbook.
+Drop any local audio file (studio track, indie song, live recording, rehearsal or voice memo) and get a playable, time-proportional **Guitar V5 tablature** across the **full song**, computed locally in your browser or mobile app with no sign-up and no ads.
 
 <p align="center">
-  <img src="docs/detection-live.png" alt="Live detection in the browser: the current chord, a guitar diagram, the notes heard, the tempo and the chords played so far." width="720">
+  <img src="docs/melody-guitar-tab-v5.webp" alt="Jam Jam Melody Detector: Guitar V5 time-proportional guitar tablature with hammer-ons, pull-offs, slides, bends, chord symbols and Simple/Balanced/Full view." width="760">
 </p>
 
-## How detection works
+### What the Melody & Guitar Tab Detector does
 
-For a file, the browser (or the app) runs this pipeline:
+- **Full-song analysis, not a 20-second clip.** Select the entire song in one click (or any passage on the waveform) and transcribe the complete track on your device.
+- **9 local audio formats (11 extensions):** `MP3`, `WAV`, `FLAC`, `M4A`, `AAC`, `OGG` / `OGA`, `OPUS`, `AIFF` / `AIF`, `WebM`.
+- **Works on full band mixes, not only isolated guitar.** Built-in fast Mid/Side + HPSS sub-separation on every device, plus optional **on-device WebGPU fine stem separation** (guitar, bass, piano, vocals, other) without uploading your audio.
+- **Guitar V5 tablature engine:** time-proportional tab with hammer-ons (`h`), pull-offs (`p`), slides (`/` `\`), bends (`b`), vibrato (`~`), percussive slaps (`x`), reference chord symbols above the tab, smart capo (frets 0 to 12), alternate tunings (Standard, Drop D, DADGAD, Half-step down, open tunings) and 3 instant detail levels (Simple, Balanced, Full).
+- **Interactive practice tools included for free:** switch between Original / Guitar / Ensemble audio, slow down from **25% to 150%** at fixed pitch, **A-B loop** with **+5% progressive speed ramp per loop**, accented metronome, 1-bar count-in, beat numbers under notes, and **live microphone note-by-note practice**.
+- **Built-in editor & guided review:** Select, Add, Eraser, Magic Wand, spectral check ("What Jam Jam hears here"), guided review of uncertain notes, Easy version with smart capo, and 11 instrument reading views.
+- **4 free exports with no sign-up:** printable **vector PDF** (tab, standard notation, or both, with chords and beat counts), **PNG image**, **MIDI**, and **MusicXML** (for MuseScore, Guitar Pro or any DAW), plus 1-click save to your Songbook.
 
-1. **Decode** the audio and mix it down to mono at 22,050 Hz.
-2. **Compute a constant-Q transform** (144 bins).
-3. **Run a chord model.** A BTC Transformer exported to ONNX classifies each frame into one of 170 output classes. A bidirectional variant is used for files, where the whole song is available. A causal variant, which only looks at the past, is used for live listening.
-4. **Smooth and segment** the frame labels into time-stamped chords, then estimate the key from them and group repeated passages into sections.
-5. **Track the beats** with Beat This! (small), another ONNX model, to get beats, bars and the tempo.
-6. **Transcribe the lyrics** with a Whisper model when the song is sung.
+<p align="center">
+  <img src="docs/melody-practice-mic.webp" alt="Jam Jam interactive guitar tab practice panel: 25 to 150% speed control, A-B loop, +5% per loop ramp, metronome and live microphone note validation." width="760">
+</p>
 
-On the web, the models run in a Web Worker through onnxruntime-web. If a browser cannot run the full pass, a simplified fallback recognises only triads and common sevenths, and the page says so.
+<p align="center">
+  <img src="docs/melody-export-free.webp" alt="Jam Jam Melody Export dialog: printable vector PDF, PNG image, MIDI and MusicXML exports free without an account." width="760">
+</p>
 
-Running in the browser is slower, and slightly less accurate, than the mobile apps, which use the on-device engine.
+### How Jam Jam compares to Songsterr AI and Klangio Guitar2Tabs
+
+Songsterr is strong when a well-known song already exists in its community catalog. When you start from your own audio file (an unreleased track, live cut, cover or solo missing from catalogs), here is how the tools compare factually:
+
+| Criterion | Jam Jam Melody Detector | Songsterr AI | Klangio Guitar2Tabs |
+|---|---|---|---|
+| **Free transcription length** | **Full song on your device** | 20-second AI preview (full AI in Pro) | 30-second demo |
+| **Account required** | **No sign-up** | Account required for AI | Account required to export |
+| **Local audio files** | **9 formats (MP3, WAV, FLAC, M4A, AAC, OGG, OPUS, AIFF, WebM)** | Focused on YouTube / catalog | Direct upload |
+| **Privacy** | **100% on-device (never uploaded)** | Cloud upload | Cloud upload |
+| **Full-mix separation** | **Mid/Side + HPSS + local WebGPU stems** | Cloud AI | Cloud AI |
+| **Practice tools** | **25-150% speed, A-B loop, +5%/loop, metronome, live mic (free)** | Speed, loop and solo/mute paid in Plus | Basic demo playback |
+| **Free exports** | **Vector PDF, PNG, MIDI, MusicXML (no sign-up)** | Printing/exports restricted | Locked behind paid tiers |
+| **Ads** | **None (Web, Android, iOS)** | Ads on free tier | Paywalls |
+| **Public REST API & MCP** | **Yes (`POST /api/v1/jobs` + `@jam-jam/convert-mcp`)** | No self-serve public API | B2B quote only |
+
+Full side-by-side comparison: <https://jam-jam.org/songsterr-alternative/>
+
+---
+
+## Chord, Key, Tempo and Synced Lyrics Detector
+
+Jam Jam also finds the **chords (168 recognised across 14 qualities and 12 keys)**, **key**, **tempo (BPM)**, **song structure** and **synced lyrics** from any audio file or live microphone input.
+
+**Chord, key and tempo detection is free and unlimited in your browser (no account) and on Android and iOS, where it runs on your device.**
+
+<p align="center">
+  <img src="docs/detection-file.png" alt="Jam Jam chord detection page: drop an audio file to get the chord chart, key and tempo, or listen live from the microphone." width="720">
+</p>
+
+<p align="center">
+  <img src="docs/detection-live.png" alt="Live chord detection in the browser: current chord, guitar diagram, notes heard, tempo and chord history." width="720">
+</p>
+
+### How the on-device engines work
+
+- **Melody & Guitar Tab (Guitar V5):** mono 22,050 Hz decoding, fast Mid/Side + HPSS sub-separation (plus optional WebGPU stem separation), Basic Pitch ONNX note & contour inference across parallel Web Workers, harmonic/pitch filtering, pattern consensus across repeated riffs, and Viterbi fretboard fingering optimization.
+- **Chords, Beats & Lyrics:** mono 22,050 Hz CQT (144 bins), bidirectional/causal BTC-ISMIR19 Transformer ONNX (170 classes), Beat This! small ONNX for beats and tempo, and Whisper on-device for sung lyrics.
 
 ### Models
 
-The model files are published, with SHA-256 checksums and licenses, in [**jam-jam-assets**](https://github.com/titouannwtt/jam-jam-assets). That repository keeps each file under a pinned release tag, so an older app version keeps working.
+Model files are published with SHA-256 checksums and licenses in [**jam-jam-assets**](https://github.com/titouannwtt/jam-jam-assets).
 
 | Task | Model | Format | License, as stated in jam-jam-assets |
 |---|---|---|---|
-| Chords (files) | BTC-ISMIR19, bidirectional (`btc_model_170_ft.onnx`) | ONNX | Upstream code: MIT. These weights were trained for Jam Jam and their license is not stated: see upstream. |
+| Melody & notes | Basic Pitch (`nmp.onnx`) + Guitar V5 post-processing | ONNX | Apache-2.0 (Spotify Basic Pitch upstream). |
+| Chords (files) | BTC-ISMIR19, bidirectional (`btc_model_170_ft.onnx`) | ONNX | Upstream code: MIT. Fine-tuned weights published in jam-jam-assets. |
 | Chords (live) | BTC-ISMIR19, causal (`btc_model_170_causal.onnx`) | ONNX | Same as above. |
-| Beats and tempo | [Beat This!](https://github.com/CPJKU/beat_this) small (`beat_this_small.onnx`), by Francesco Foscarin, Jan Schlüter and Gerhard Widmer (ISMIR 2024) | ONNX | MIT (code and published weights). |
-| Lyrics (mobile apps) | [whisper.cpp](https://github.com/ggml-org/whisper.cpp) `base`, 5-bit quantized (`ggml-base-q5_1.bin`), converted from [OpenAI Whisper](https://github.com/openai/whisper) | GGML | MIT. |
+| Beats and tempo | [Beat This!](https://github.com/CPJKU/beat_this) small (`beat_this_small.onnx`), Foscarin, Schlüter & Widmer (ISMIR 2024) | ONNX | MIT (code and published weights). |
+| Lyrics | [whisper.cpp](https://github.com/ggml-org/whisper.cpp) / Whisper quantized models | GGML / ONNX | MIT. |
 
-On the web, lyrics are transcribed in the browser with a quantized Whisper `base` model run through transformers.js, from the same Whisper family.
+---
 
-The chord models are based on [BTC-ISMIR19](https://github.com/jayg996/BTC-ISMIR19), *A Bi-Directional Transformer for Musical Chord Recognition* (ISMIR 2019). The chord models were retrained on a validated corpus of real songs, and the evaluation figures (weighted chord symbol recall, per chord quality, per release) are published in the jam-jam-assets release notes rather than repeated here. The same repository also holds the SoundFonts and drum kits the app plays with.
+## REST API & MCP Server (`Audio to Guitar Tab as PDF`)
 
-## Privacy
+Jam Jam exposes a public REST API (`https://jam-jam.org/api/v1`, OpenAPI 3.1 contract `0.7.0`) and an official MCP server ([`@jam-jam/convert-mcp`](https://www.npmjs.com/package/@jam-jam/convert-mcp)) for Claude, Cursor, Windsurf, Codex and custom scripts.
 
-- **Microphone audio never leaves your device.** On the web, it stays in the tab.
-- **Files analysed in your browser stay in your browser.** Expect a few minutes per song, plus a one-off download of the models on the first run.
-- **Files analysed on the Jam Jam server** (faster, and the lyrics come out better) are sent for the time of the analysis, then deleted: nothing is kept or reused. The server is hosted in France. If the server is free, it can take over from the browser to go faster. You can choose to stay local.
-- Detection needs no account.
+- **Audio to Guitar Tab via `POST /api/v1/jobs`:** send an `MP3`, `WAV`, `FLAC`, `M4A`, `AAC`, `OGG`, `OPUS`, `AIFF` or `WebM` file (`inputFormat=audio-file`) and request:
+  - `pdf-tab`: printable vector guitar tablature PDF
+  - `pdf-sheet`: sheet music PDF
+  - `ascii-tab`: 6-string plain-text ASCII guitar tab
+  - `melody-json`: structured JSON (BPM, key, capo, timed notes, string, fret, techniques)
+  - `midi`: standard `.mid` file
+  - `musicxml`: `.musicxml` score
+- **MCP tools in `@jam-jam/convert-mcp`:** `jj_audio_to_tab` (uploads local audio, polls and returns the tab artifact) and `jj_melody_capabilities` (inspects supported audio inputs, outputs and options), alongside chord conversion, songbook and mastering tools.
+- **Runnable examples (`curl`, Node.js, Python):** [**titouannwtt/jam-jam-api-examples**](https://github.com/titouannwtt/jam-jam-api-examples)
+- **Developer documentation & OpenAPI:** <https://jam-jam.org/developers/> · <https://jam-jam.org/api/v1/openapi.json>
+- **API guide:** <https://jam-jam.org/blog/audio-to-guitar-tab-api/>
 
-## Platforms
+---
 
-| Platform | Live listening | Audio file |
-|---|---|---|
-| Web, <https://jam-jam.org> | Yes (microphone, computer or tab audio) | Yes |
-| Android | Yes | Yes |
-| iOS (TestFlight beta) | No | Yes |
+## Privacy & Platforms
 
-Detection is free and unlimited in the browser and in the mobile apps, where the analysis runs on the device. Analysis on the Jam Jam server is faster and has a weekly allowance.
+- **Melody & Guitar Tab runs 100% on your device** (browser Web Workers / WebGPU and mobile apps): your audio files are never uploaded to a server.
+- **Microphone audio never leaves your device** (live chord detection and live guitar tab microphone practice).
+- **Optional server tools** (faster chord/lyrics server mode, audio mastering, REST API): hosted in France; uploaded files are processed solely for the job and automatically deleted afterwards.
 
-## Other tools
+| Platform | Audio to Guitar Tab | Chord & Key Detection | Live Microphone |
+|---|---|---|---|
+| **Web** (<https://jam-jam.org>) | Yes (on-device, no sign-up) | Yes (unlimited, no sign-up) | Yes |
+| **Android** ([Google Play](https://play.google.com/store/apps/details?id=com.jamjam)) | Yes (on-device) | Yes (on-device) | Yes |
+| **iOS** ([App Store](https://apps.apple.com/app/id6789986580)) | Yes (on-device) | Yes (on-device) | Yes |
 
-Detection is one part of Jam Jam, a songbook for musicians:
+Available in 10 languages: English, French, Spanish, German, Italian, Portuguese, Dutch, Polish, Japanese and Korean.
 
-- **Tuner**: 31 instruments and 79 tunings.
-- **Online keyboard**: 142 sounds, 19 of them free, with MIDI keyboard support.
-- **Songbook**: keep and edit your chord sheets, transpose them, export to PDF. Import from 27 tablature sites, from a PDF or a link, or from a photo on mobile.
-- Available in 10 languages.
+---
 
-## API and developers
+## Other Free Tools in Jam Jam
 
-- [**jam-jam-api-examples**](https://github.com/titouannwtt/jam-jam-api-examples): runnable `curl`, JavaScript and Python examples for the Jam Jam REST API (`https://jam-jam.org/api/v1`), which turns music files, links and text into chord sheets, ChordPro, PDF, MIDI and MusicXML.
-- Documentation: <https://jam-jam.org/developers/>
-- Models and sounds: [jam-jam-assets](https://github.com/titouannwtt/jam-jam-assets)
+- **Audio Mastering & Stem Mixing:** 48 kHz Float64 mastering in the browser and multi-stem mixing (<https://jam-jam.org/mastering/>).
+- **Instrument Tuner:** 31 instruments and 79 tunings (<https://jam-jam.org/tuner/>).
+- **Online Piano & Chords:** interactive keyboard, 142 sounds, chord diagrams and MIDI support.
+- **Songbook:** organize, transpose, practice and export chord sheets and tabs across Web, Android and iOS.
+
+---
 
 ## FAQ
 
-### How do I find the chords of a song?
+### How do I turn an MP3, WAV or FLAC into a guitar tab for free without signing up?
+Open <https://jam-jam.org/melody-detector/>, drop any audio file across 9 formats (`MP3, WAV, FLAC, M4A, AAC, OGG, OPUS, AIFF, WebM`), select the full song or a passage, and let Guitar V5 transcribe it on your device. You can practice at 25-150% speed with A-B loops and microphone feedback, then export vector PDF, PNG, MIDI or MusicXML with no account.
 
-Open <https://jam-jam.org/app/detection>, drop an audio file (mp3, wav, m4a, ogg or flac), and choose whether to analyse it in your browser or on the server. The chord chart, the key and the tempo come out together. To find the chords you are playing instead, choose "Listen live" and play into the microphone.
+### Is there a 20-second or 30-second preview cutoff like Songsterr AI or Klangio?
+No. Jam Jam lets you select and transcribe the entire song directly on your device, with no 20-second or 30-second cutoff.
 
-### Is it free?
-
-Chord, key and tempo detection is free and unlimited: in your browser with no account, and in the Android app and the iOS beta, which are free to install and analyse on your phone.
-
-### Does it work offline?
-
-The mobile apps recognise chords on the device once the models are installed, so they can work offline. The web app has no offline mode: it needs a connection to load, and then calculates in your browser. The first run downloads the models (about 13 MB for chords, about 9 MB for the tempo), which are then kept in the browser.
-
-### How do I find the key and the tempo (BPM) of a song?
-
-Drop the file in the detection tool. The estimated key and the tempo in BPM are given together with the chords. If the tempo comes out at double or half of the real one, you can correct it in one tap.
+### Can I automate MP3 to Guitar Tab PDF conversion with an API or MCP?
+Yes. Send a multipart request to `POST https://jam-jam.org/api/v1/jobs` with `inputFormat=audio-file` and `output=pdf-tab` (or `ascii-tab`, `melody-json`, `midi`, `musicxml`, `pdf-sheet`), or call `jj_audio_to_tab` via [`@jam-jam/convert-mcp`](https://www.npmjs.com/package/@jam-jam/convert-mcp). See [jam-jam-api-examples](https://github.com/titouannwtt/jam-jam-api-examples).
 
 ### Is my audio uploaded?
+In the Melody Detector and in local browser/mobile chord detection, your audio stays on your device and is never uploaded.
 
-Microphone audio is analysed on your device and never uploaded. A file is uploaded only if you let the Jam Jam server analyse it; it is deleted when the analysis ends. See [Privacy](#privacy).
+---
 
 ## About this repository
 
-This repository only presents Jam Jam: it has no application code. The Jam Jam name, logo and screenshots belong to the Jam Jam project. Model files and their licenses are in [jam-jam-assets](https://github.com/titouannwtt/jam-jam-assets).
+This repository presents Jam Jam (no application source code). The Jam Jam name, logo and screenshots belong to the Jam Jam project. Open model files, checksums and licenses live in [jam-jam-assets](https://github.com/titouannwtt/jam-jam-assets).
