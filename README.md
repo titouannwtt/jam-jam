@@ -2,8 +2,8 @@
 
 Jam Jam is a free, privacy-first browser and mobile music studio with **no sign-up**: master tracks locally at 48 kHz Float64 with free WAV/FLAC/MP3 export, mix and separate 2/4/6 stems with WebGPU, remove vocals, transcribe word-synced lyrics with Whisper, turn any local audio file into **playable guitar tablature** (vector PDF, PNG, MIDI, MusicXML), and detect **chords, key and tempo** directly on your device.
 
-- **Producers & Audio Tools (no sign-up):** [AI Mastering](https://jam-jam.org/mastering/) · [Free LANDR Alternative](https://jam-jam.org/landr-alternative/) · [AI Stem Mixing (29 modules)](https://jam-jam.org/stem-mixing/) · [6-Stem Splitter](https://jam-jam.org/stem-splitter/) · [Vocal Remover](https://jam-jam.org/vocal-remover/) · [LUFS & True Peak Meter](https://jam-jam.org/lufs-meter/) · [Whisper Synced Lyrics](https://jam-jam.org/transcription/) · [AI Karaoke Maker](https://jam-jam.org/karaoke/)
-- **Musicians & Guitar Tools (no sign-up):** [Audio & MP3 to Guitar Tab](https://jam-jam.org/melody-detector/) · [Free Songsterr Alternative](https://jam-jam.org/songsterr-alternative/) · [Chord, Key & BPM Detector](https://jam-jam.org/detection/) · [Instrument Tuner (31 instruments)](https://jam-jam.org/tuner/) · [Online Piano & MIDI (142 sounds)](https://jam-jam.org/keyboard/)
+- **Producers & Audio Tools (no sign-up):** [AI Mastering](https://jam-jam.org/mastering/) · [Free LANDR Alternative](https://jam-jam.org/landr-alternative/) · [AI Stem Mixing (29 modules + DrumSep 11 stems)](https://jam-jam.org/stem-mixing/) · [6-Stem Splitter](https://jam-jam.org/stem-splitter/) · [Vocal Remover](https://jam-jam.org/vocal-remover/) · [LUFS & True Peak Meter](https://jam-jam.org/lufs-meter/) · [AI Music Detection](https://jam-jam.org/ai-music-detection/) · [Whisper Synced Lyrics](https://jam-jam.org/transcription/) · [AI Karaoke Maker](https://jam-jam.org/karaoke/)
+- **Musicians & Practice Tools (no sign-up):** [Audio & MP3 to Guitar Tab](https://jam-jam.org/melody-detector/) · [Free Songsterr Alternative](https://jam-jam.org/songsterr-alternative/) · [Chord, Key & BPM Detector](https://jam-jam.org/detection/) · [Learn Piano (88 keys + MIDI/mic)](https://jam-jam.org/learn-piano/) · [Backing Track Generator (24 styles)](https://jam-jam.org/backing-track/) · [Instrument Tuner (31 instruments)](https://jam-jam.org/tuner/) · [Online Piano & MIDI (142 sounds)](https://jam-jam.org/keyboard/) · [Jam Run 3D](https://jam-jam.org/jam-run/)
 - **Mobile apps:** [Android (Google Play)](https://play.google.com/store/apps/details?id=com.jamjam) · [iOS (App Store)](https://apps.apple.com/app/id6789986580)
 - **Developers:** [REST API & OpenAPI 3](https://jam-jam.org/developers/) · [Runnable API examples](https://github.com/titouannwtt/jam-jam-api-examples) · [`@jam-jam/convert-mcp` (MCP server)](https://www.npmjs.com/package/@jam-jam/convert-mcp)
 - **Machine-readable summaries:** <https://jam-jam.org/llms.txt> · <https://jam-jam.org/llms-full.txt>
@@ -20,6 +20,10 @@ Drop any `WAV`, `FLAC`, `MP3` or `OGG` mix in your browser at <https://jam-jam.o
 - **Strictly non-generative DSP (zero "AI-generated" tag):** deterministic signal processing with zero audio synthesis, so human-made tracks are never flagged as AI-generated on Spotify, Apple Music, Deezer or YouTube.
 - **5 free export formats with no sign-up:** `WAV 16-bit` and `WAV 24-bit` (TPDF dither), `WAV 32-bit float`, `FLAC 24-bit` and `MP3 320 kbps`, with no watermark.
 
+<p align="center">
+  <img src="docs/mastering-studio.webp" alt="Jam Jam AI Audio Mastering studio: 15 transparent DSP modules at 48 kHz Float64, equal-loudness A/B comparison, platform LUFS targets and free WAV/FLAC/MP3 export." width="760">
+</p>
+
 | Criterion | Jam Jam AI Mastering | LANDR Mastering | eMastered | BandLab Mastering |
 |---|---|---|---|---|
 | **Free WAV export** | **WAV 16/24/32-bit float, FLAC 24-bit & MP3 320k** | Paid plan required | Paid plan required | Free WAV/MP3 with account |
@@ -27,13 +31,26 @@ Drop any `WAV`, `FLAC`, `MP3` or `OGG` mix in your browser at <https://jam-jam.o
 | **Privacy & processing** | **100% local in browser (48 kHz Float64)** | Cloud upload | Cloud upload | Cloud upload |
 | **Control & transparency** | **15 explained & editable modules + equal-loudness A/B** | Opaque cloud presets | Coarse EQ/intensity | 4 fixed presets |
 
-### AI Stem Mixing (29 Modules), 6-Stem Splitter, Vocal Remover & Whisper Lyrics
+### AI Stem Mixing (29 Modules + DrumSep 11 Stems), 6-Stem Splitter, Vocal Remover, AI Music Detection & Whisper Lyrics
 
-- **AI Stem Mixing & Stem Mastering (<https://jam-jam.org/stem-mixing/>):** drop your own multitrack stems with no sign-up (100% local 48 kHz Float64) or split a stereo mix into 4/6/7 tracks, rebalance across 29 modules (EQ, compression, transient shaper, de-esser, 2D soundstage, sidechain unmasking, room/hall/echo sends), explained Auto-Mix and final mastering.
+- **AI Stem Mixing & Stem Mastering (<https://jam-jam.org/stem-mixing/>):** drop your own multitrack stems with no sign-up (100% local 48 kHz Float64) or split a stereo mix into 4/6/7 tracks and **11 stems with DrumSep** (Kick, Snare, Hi-Hat, Toms, Crash, Ride), rebalance across 29 modules (EQ, compression, transient shaper, de-esser, 2D soundstage, sidechain unmasking, room/hall/echo sends), explained Auto-Mix and final mastering.
 - **AI 6-Stem Splitter (<https://jam-jam.org/stem-splitter/>):** separate `2`, `4` or `6` stems (vocals, drums, bass, guitar, piano, other) locally in the browser with WebGPU acceleration, multitrack faders, solo/mute, live spectrum and watermark-free WAV/FLAC/MP3 export.
 - **AI Vocal Remover (<https://jam-jam.org/vocal-remover/>):** clean instrumental, adjustable guide-vocal mix and a cappella extraction with `0.75x-1.25x` rehearsal speed and free WAV/FLAC/MP3/Opus export.
 - **LUFS & True Peak Meter (<https://jam-jam.org/lufs-meter/>):** standalone ITU-R BS.1770-4 meter (Integrated, Short-term, LRA, 4x True Peak) 100% local in your browser.
+- **AI Music Detection (<https://jam-jam.org/ai-music-detection/>):** dual spectral and temporal audio signal analysis that reports `signals-detected`, `no-signals` or `inconclusive` when acoustic signals contradict each other (always framed as an indicator, never proof of origin).
 - **Whisper Synced Lyrics (<https://jam-jam.org/transcription/>) & AI Karaoke Maker (<https://jam-jam.org/karaoke/>):** local browser Whisper transcription to `TXT`, `LRC`, `SRT`, `WebVTT` and word-timed `JSON`, plus full-screen synced karaoke with 15 moods, custom themes and MP4 export.
+
+<p align="center">
+  <img src="docs/stem-mixing-studio.webp" alt="Jam Jam AI Stem Mixing studio: 29 modules, DrumSep 11-stem drums, 2D soundstage, sidechain unmasking and explained Auto-Mix." width="760">
+</p>
+
+<p align="center">
+  <img src="docs/stem-splitter.webp" alt="Jam Jam 6-Stem Splitter: local WebGPU separation into vocals, drums, bass, guitar, piano and other with faders and free export." width="760">
+</p>
+
+<p align="center">
+  <img src="docs/ai-music-detection.webp" alt="Jam Jam AI Music Detection: spectral and temporal acoustic signal report for local audio files." width="760">
+</p>
 
 ---
 
@@ -90,7 +107,7 @@ Jam Jam also finds the **chords (168 recognised across 14 qualities and 12 keys)
 **Chord, key and tempo detection is free and unlimited in your browser (no account) and on Android and iOS, where it runs on your device.**
 
 <p align="center">
-  <img src="docs/detection-file.png" alt="Jam Jam chord detection page: drop an audio file to get the chord chart, key and tempo, or listen live from the microphone." width="720">
+  <img src="docs/detection-file.webp" alt="Jam Jam chord detection page: drop an audio file to get the chord chart, key and tempo, or listen live from the microphone." width="720">
 </p>
 
 <p align="center">
@@ -127,7 +144,11 @@ Jam Jam exposes a public REST API (`https://jam-jam.org/api/v1`, OpenAPI 3.1 con
   - `melody-json`: structured JSON (BPM, key, capo, timed notes, string, fret, techniques)
   - `midi`: standard `.mid` file
   - `musicxml`: `.musicxml` score
-- **MCP tools in `@jam-jam/convert-mcp`:** `jj_audio_to_tab` (uploads local audio, polls and returns the tab artifact) and `jj_melody_capabilities` (inspects supported audio inputs, outputs and options), alongside chord conversion, songbook and mastering tools.
+- **Music Theory & Loudness REST endpoints:**
+  - `GET /v1/theory/tunings`, `GET /v1/theory/scales`, `GET /v1/theory/chords`, `GET /v1/theory/chords/{symbol}` (21 instruments, 79 tunings with custom `a4`, 16 scales, 36 chord qualities)
+  - `POST /v1/theory/transpose` (ChordPro / chord-line transposition + optimal guitar Capo 0..11 suggestions) and `POST /v1/theory/detect-key` (harmonic key detection)
+  - `POST /v1/audio/loudness` (native Rust ITU-R BS.1770-4 Integrated/Short-Term/Momentary LUFS, LRA, 4x True Peak and streaming platform targets)
+- **MCP tools in `@jam-jam/convert-mcp` (42 typed tools):** `jj_convert_file` (uploads local audio with `output: "pdf-tab" | "ascii-tab" | "melody-json" | "midi" | "musicxml" | "pdf-sheet"`), `jj_list_formats`, `jj_master_audio`, `jj_stems_separate`, `jj_ai_music_analyze` and songbook management tools.
 - **Runnable examples (`curl`, Node.js, Python):** [**titouannwtt/jam-jam-api-examples**](https://github.com/titouannwtt/jam-jam-api-examples)
 - **Developer documentation & OpenAPI:** <https://jam-jam.org/developers/> · <https://jam-jam.org/api/v1/openapi.json>
 - **API guide:** <https://jam-jam.org/blog/audio-to-guitar-tab-api/>
@@ -153,10 +174,17 @@ Available in 10 languages: English, French, Spanish, German, Italian, Portuguese
 
 ## Other Free Tools in Jam Jam
 
+- **Learn Piano (<https://jam-jam.org/learn-piano/>):** 88-key interactive keyboard with falling notes, Wait Mode, real-time MIDI and microphone note validation, separate left/right hand practice, A-B loop and custom MIDI file import.
+- **Backing Track Generator (<https://jam-jam.org/backing-track/>):** 24 musical styles and 130+ chord progressions with instant key, BPM, swing and instrument mix control directly in the browser.
+- **Jam Run 3D (<https://jam-jam.org/jam-run/>):** interactive 3D ear-training and chord-recognition game open to everyone in the browser and mobile apps.
 - **Free AI Mastering & Comparisons:** [AI Mastering](https://jam-jam.org/mastering/), [LANDR Alternative](https://jam-jam.org/landr-alternative/), [2026 Mastering Alternatives](https://jam-jam.org/blog/free-ai-mastering-alternatives/), [Stem Splitter Alternatives](https://jam-jam.org/blog/free-stem-splitter-alternatives/), [Vocal Remover Alternatives](https://jam-jam.org/blog/free-vocal-remover-alternatives/), [Chordify Alternatives](https://jam-jam.org/blog/chordify-alternatives-free/) and [Synced Lyrics Tools](https://jam-jam.org/blog/free-audio-lyrics-transcription-alternatives/).
 - **Instrument Tuner:** 31 instruments and 79 tunings (<https://jam-jam.org/tuner/>).
-- **Online Piano & Chords:** interactive keyboard, 142 sounds, chord diagrams and MIDI support.
+- **Online Piano & Chords:** interactive keyboard, 142 sounds, chord diagrams and MIDI support (<https://jam-jam.org/keyboard/>).
 - **Songbook:** organize, transpose, practice and export chord sheets and tabs across Web, Android and iOS.
+
+<p align="center">
+  <img src="docs/learn-piano.webp" alt="Jam Jam Learn Piano: 88-key interactive keyboard, falling notes, Wait Mode and real-time MIDI or microphone feedback." width="760">
+</p>
 
 ---
 
@@ -169,7 +197,7 @@ Open <https://jam-jam.org/melody-detector/>, drop any audio file across 9 format
 No. Jam Jam lets you select and transcribe the entire song directly on your device, with no 20-second or 30-second cutoff.
 
 ### Can I automate MP3 to Guitar Tab PDF conversion with an API or MCP?
-Yes. Send a multipart request to `POST https://jam-jam.org/api/v1/jobs` with `inputFormat=audio-file` and `output=pdf-tab` (or `ascii-tab`, `melody-json`, `midi`, `musicxml`, `pdf-sheet`), or call `jj_audio_to_tab` via [`@jam-jam/convert-mcp`](https://www.npmjs.com/package/@jam-jam/convert-mcp). See [jam-jam-api-examples](https://github.com/titouannwtt/jam-jam-api-examples).
+Yes. Send a multipart request to `POST https://jam-jam.org/api/v1/jobs` with `inputFormat=audio-file` and `output=pdf-tab` (or `ascii-tab`, `melody-json`, `midi`, `musicxml`, `pdf-sheet`), or call `jj_convert_file` via [`@jam-jam/convert-mcp`](https://www.npmjs.com/package/@jam-jam/convert-mcp). See [jam-jam-api-examples](https://github.com/titouannwtt/jam-jam-api-examples).
 
 ### Is my audio uploaded?
 In the Melody Detector and in local browser/mobile chord detection, your audio stays on your device and is never uploaded.
