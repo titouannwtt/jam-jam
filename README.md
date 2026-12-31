@@ -2,8 +2,8 @@
 
 Jam Jam is a free, privacy-first browser and mobile music studio with **no sign-up**: master tracks locally at 48 kHz Float64 with free WAV/FLAC/MP3 export, mix and separate 2/4/6 stems with WebGPU, remove vocals, transcribe word-synced lyrics with Whisper, turn any local audio file into **playable guitar tablature** (vector PDF, PNG, MIDI, MusicXML), and detect **chords, key and tempo** directly on your device.
 
-- **Producers & Audio Tools (no sign-up):** [AI Mastering](https://jam-jam.org/mastering/) · [Free LANDR Alternative](https://jam-jam.org/landr-alternative/) · [AI Stem Mixing (29 modules + DrumSep 11 stems)](https://jam-jam.org/stem-mixing/) · [6-Stem Splitter](https://jam-jam.org/stem-splitter/) · [Vocal Remover](https://jam-jam.org/vocal-remover/) · [LUFS & True Peak Meter](https://jam-jam.org/lufs-meter/) · [AI Music Detection](https://jam-jam.org/ai-music-detection/) · [Whisper Synced Lyrics](https://jam-jam.org/transcription/) · [AI Karaoke Maker](https://jam-jam.org/karaoke/)
-- **Musicians & Practice Tools (no sign-up):** [Audio & MP3 to Guitar Tab](https://jam-jam.org/melody-detector/) · [Free Songsterr Alternative](https://jam-jam.org/songsterr-alternative/) · [Chord, Key & BPM Detector](https://jam-jam.org/detection/) · [Learn Piano (88 keys + MIDI/mic)](https://jam-jam.org/learn-piano/) · [Backing Track Generator (24 styles)](https://jam-jam.org/backing-track/) · [Instrument Tuner (31 instruments)](https://jam-jam.org/tuner/) · [Online Piano & MIDI (142 sounds)](https://jam-jam.org/keyboard/) · [Jam Run 3D](https://jam-jam.org/jam-run/)
+- **Producers & Audio Tools (no sign-up):** [AI Mastering](https://jam-jam.org/mastering/) · [Free LANDR Alternative](https://jam-jam.org/landr-alternative/) · [AI Stem Mixing (29 modules + DrumSep 11 stems)](https://jam-jam.org/stem-mixing/) · [Free 6-Stem Splitter](https://jam-jam.org/stem-splitter/) · [Free AI Vocal Remover](https://jam-jam.org/vocal-remover/) · [LUFS & True Peak Meter](https://jam-jam.org/lufs-meter/) · [Free AI Music Detector](https://jam-jam.org/ai-music-detection/) · [MP3 to Synced Lyrics (Whisper)](https://jam-jam.org/transcription/) · [Free AI Karaoke Maker](https://jam-jam.org/karaoke/) · [Universal Music File Converter](https://jam-jam.org/convert/) ([FR](https://jam-jam.org/app/fr/convert))
+- **Musicians & Practice Tools (no sign-up):** [Audio & MP3 to Guitar Tab](https://jam-jam.org/melody-detector/) · [Free Songsterr Alternative](https://jam-jam.org/songsterr-alternative/) · [Free Online Chord Finder & Key Detector](https://jam-jam.org/detection/) · [Learn Piano Free with Falling Notes](https://jam-jam.org/learn-piano/) · [Free Backing Track Generator (Custom Chords, 24 Styles)](https://jam-jam.org/backing-track/) · [Instrument Tuner (31 instruments)](https://jam-jam.org/tuner/) · [Online Piano & MIDI (142 sounds)](https://jam-jam.org/keyboard/) · [Jam Run 3D Chord Game](https://jam-jam.org/games/jam-run/)
 - **Mobile apps:** [Android (Google Play)](https://play.google.com/store/apps/details?id=com.jamjam) · [iOS (App Store)](https://apps.apple.com/app/id6789986580)
 - **Developers:** [REST API & OpenAPI 3](https://jam-jam.org/developers/) · [Runnable API examples](https://github.com/titouannwtt/jam-jam-api-examples) · [`@jam-jam/convert-mcp` (MCP server)](https://www.npmjs.com/package/@jam-jam/convert-mcp)
 - **Machine-readable summaries:** <https://jam-jam.org/llms.txt> · <https://jam-jam.org/llms-full.txt>
@@ -33,12 +33,14 @@ Drop any `WAV`, `FLAC`, `MP3` or `OGG` mix in your browser at <https://jam-jam.o
 
 ### AI Stem Mixing (29 Modules + DrumSep 11 Stems), 6-Stem Splitter, Vocal Remover, AI Music Detection & Whisper Lyrics
 
-- **AI Stem Mixing & Stem Mastering (<https://jam-jam.org/stem-mixing/>):** drop your own multitrack stems with no sign-up (100% local 48 kHz Float64) or split a stereo mix into 4/6/7 tracks and **11 stems with DrumSep** (Kick, Snare, Hi-Hat, Toms, Crash, Ride), rebalance across 29 modules (EQ, compression, transient shaper, de-esser, 2D soundstage, sidechain unmasking, room/hall/echo sends), explained Auto-Mix and final mastering.
-- **AI 6-Stem Splitter (<https://jam-jam.org/stem-splitter/>):** separate `2`, `4` or `6` stems (vocals, drums, bass, guitar, piano, other) locally in the browser with WebGPU acceleration, multitrack faders, solo/mute, live spectrum and watermark-free WAV/FLAC/MP3 export.
-- **AI Vocal Remover (<https://jam-jam.org/vocal-remover/>):** clean instrumental, adjustable guide-vocal mix and a cappella extraction with `0.75x-1.25x` rehearsal speed and free WAV/FLAC/MP3/Opus export.
+- **AI Stem Mixing & Stem Mastering (<https://jam-jam.org/stem-mixing/>):** free, no sign-up, 100% local 48 kHz Float64 browser stem mixing across 29 modules (EQ, compression, transient shaper, de-esser, 2D soundstage, sidechain unmasking, room/hall/echo sends), explained Auto-Mix, final mastering, and built-in 4/6/7-track or **11-stem DrumSep** separation (Kick, Snare, Hi-Hat, Toms, Crash, Ride).
+- **Free AI 6-Stem Splitter (<https://jam-jam.org/stem-splitter/>):** free online AI stem splitter with no sign-up to separate `2`, `4` or `6` stems (vocals, drums, bass, guitar, piano, other) locally in your browser with WebGPU acceleration, multitrack faders, solo/mute, live spectrum and watermark-free WAV/FLAC/MP3 download.
+- **Free AI Vocal Remover (<https://jam-jam.org/vocal-remover/>):** remove vocals from any song directly in your browser with no sign-up for clean instrumental tracks, adjustable guide vocals, or a cappella extraction, with `0.75x-1.25x` rehearsal speed and free WAV/FLAC/MP3/Opus download.
 - **LUFS & True Peak Meter (<https://jam-jam.org/lufs-meter/>):** standalone ITU-R BS.1770-4 meter (Integrated, Short-term, LRA, 4x True Peak) 100% local in your browser.
-- **AI Music Detection (<https://jam-jam.org/ai-music-detection/>):** dual spectral and temporal audio signal analysis that reports `signals-detected`, `no-signals` or `inconclusive` when acoustic signals contradict each other (always framed as an indicator, never proof of origin).
-- **Whisper Synced Lyrics (<https://jam-jam.org/transcription/>) & AI Karaoke Maker (<https://jam-jam.org/karaoke/>):** local browser Whisper transcription to `TXT`, `LRC`, `SRT`, `WebVTT` and word-timed `JSON`, plus full-screen synced karaoke with 15 moods, custom themes and MP4 export.
+- **Free AI Music Detector (<https://jam-jam.org/ai-music-detection/>):** upload an audio file or paste a Spotify link with no sign-up to check whether a song may have been made with an AI music generator; dual acoustic analysis reporting `signals-detected`, `no-signals` or `inconclusive` (always framed as an indicative signal, never proof of origin).
+- **Free Song Lyrics Transcriber from MP3 (<https://jam-jam.org/transcription/>):** free browser Whisper transcription with no sign-up to turn any MP3 or audio file into word-synced lyrics and download `TXT`, `LRC`, `SRT`, `WebVTT` or timed `JSON` for free.
+- **Free AI Karaoke Maker (<https://jam-jam.org/karaoke/>):** turn any MP3 into a synced karaoke track or video with no sign-up, featuring muted/guide vocals, word-synced lyrics, chords, 15 moods, custom themes and MP4 export.
+- **Universal Music File Converter (<https://jam-jam.org/convert/> · [French app](https://jam-jam.org/app/fr/convert)):** free online music file converter with no sign-up across 33 inputs and 24 outputs (audio, PDF sheet music/OMR, MIDI, MusicXML, Guitar Pro, ChordPro, LRC/SRT/VTT, guitar tabs).
 
 <p align="center">
   <img src="docs/stem-mixing-studio.webp" alt="Jam Jam AI Stem Mixing studio: 29 modules, DrumSep 11-stem drums, 2D soundstage, sidechain unmasking and explained Auto-Mix." width="760">
@@ -168,22 +170,22 @@ Jam Jam exposes a public REST API (`https://jam-jam.org/api/v1`, OpenAPI 3.1 con
 | **Android** ([Google Play](https://play.google.com/store/apps/details?id=com.jamjam)) | Yes (on-device) | Yes (on-device) | Yes |
 | **iOS** ([App Store](https://apps.apple.com/app/id6789986580)) | Yes (on-device) | Yes (on-device) | Yes |
 
-Available in 10 languages: English, French, Spanish, German, Italian, Portuguese, Dutch, Polish, Japanese and Korean.
+Available in 16 languages: English, French, Spanish, German, Italian, Portuguese, Dutch, Polish, Japanese, Korean, Indonesian, Turkish, Vietnamese, Russian, Chinese (Simplified) and Hindi.
 
 ---
 
 ## Other Free Tools in Jam Jam
 
-- **Learn Piano (<https://jam-jam.org/learn-piano/>):** 88-key interactive keyboard with falling notes, Wait Mode, real-time MIDI and microphone note validation, separate left/right hand practice, A-B loop and custom MIDI file import.
-- **Backing Track Generator (<https://jam-jam.org/backing-track/>):** 24 musical styles and 130+ chord progressions with instant key, BPM, swing and instrument mix control directly in the browser.
-- **Jam Run 3D (<https://jam-jam.org/jam-run/>):** interactive 3D ear-training and chord-recognition game open to everyone in the browser and mobile apps.
+- **Learn Piano Online Free with Falling Notes (<https://jam-jam.org/learn-piano/>):** 88-key interactive keyboard with falling notes, 12 built-in pieces, Wait/Rhythm/Guided practice modes, USB MIDI (Chrome/Edge), computer keyboard or touch input, separate left/right hand practice, 25-125% speed, A-B loop, and MIDI/MusicXML/ABC/PDF/audio import with no sign-up.
+- **Free Backing Track Generator with Custom Chords (<https://jam-jam.org/backing-track/>):** write your own chord progressions or choose from 130+ charts across 24 styles with instant key, BPM, swing, drums/bass/accompaniment mix and free WAV/MP3/MIDI download directly in your browser with no sign-up.
+- **Jam Run 3D Chord Practice Game (<https://jam-jam.org/games/jam-run/>):** free online 3D guitar, ukulele and piano chord practice game using your live microphone across 200 levels (including a no-barre mode), directly in the browser and mobile apps with no sign-up.
 - **Free AI Mastering & Comparisons:** [AI Mastering](https://jam-jam.org/mastering/), [LANDR Alternative](https://jam-jam.org/landr-alternative/), [2026 Mastering Alternatives](https://jam-jam.org/blog/free-ai-mastering-alternatives/), [Stem Splitter Alternatives](https://jam-jam.org/blog/free-stem-splitter-alternatives/), [Vocal Remover Alternatives](https://jam-jam.org/blog/free-vocal-remover-alternatives/), [Chordify Alternatives](https://jam-jam.org/blog/chordify-alternatives-free/) and [Synced Lyrics Tools](https://jam-jam.org/blog/free-audio-lyrics-transcription-alternatives/).
 - **Instrument Tuner:** 31 instruments and 79 tunings (<https://jam-jam.org/tuner/>).
 - **Online Piano & Chords:** interactive keyboard, 142 sounds, chord diagrams and MIDI support (<https://jam-jam.org/keyboard/>).
 - **Songbook:** organize, transpose, practice and export chord sheets and tabs across Web, Android and iOS.
 
 <p align="center">
-  <img src="docs/learn-piano.webp" alt="Jam Jam Learn Piano: 88-key interactive keyboard, falling notes, Wait Mode and real-time MIDI or microphone feedback." width="760">
+  <img src="docs/learn-piano.webp" alt="Jam Jam Learn Piano: 88-key interactive keyboard, falling notes, Wait Mode and USB MIDI, computer keyboard or touch input." width="760">
 </p>
 
 ---
